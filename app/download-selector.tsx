@@ -7,7 +7,7 @@ type CutSheetRelease = { version: string; url: string } | null;
 
 const DESKTOP_REPO = "Inside-Success/istv-reel-editor-desktop";
 const PLUGIN_REPO = "Inside-Success/istv-reels-tool-plugin";
-const PODCAST_DOWNLOAD = "https://istv-podcast-editor-plugin.onrender.com/v1/podcast/plugin/public-download";
+const PODCAST_DOWNLOAD = "https://podcast-plugin.insidesuccess.ai/v1/podcast/plugin/public-download";
 const d = (repo: string, f: string) => `https://github.com/${repo}/releases/latest/download/${f}`;
 
 const files = {
