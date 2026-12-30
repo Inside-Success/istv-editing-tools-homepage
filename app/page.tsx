@@ -93,7 +93,7 @@ export default async function Home() {
             Find the story,<br />build the edit.
           </h1>
           <p className="hero-description load" style={{ ["--d" as string]: "100ms" }}>
-            Four focused tools for post-production. Find reel moments, cut vertical edits, assemble documentaries, or shape a podcast episode.
+            Seven focused tools for post-production. Find reel moments, cut vertical edits and YouTube clips, assemble documentaries, or shape a podcast episode.
           </p>
           <div className="hero-actions load" style={{ ["--d" as string]: "200ms" }}>
             <a className="btn-dark" href="#download"><span className="btn-icon"><Icon name="spark" /></span>Download a tool</a>
@@ -164,6 +164,9 @@ export default async function Home() {
             <p>Reels: Premiere Pro 2021+</p>
             <p>AI Episode Editor: Premiere Pro 25.6+</p>
             <p>Podcast Editor: Premiere Pro 25.6+</p>
+            <p>Social Clipper: Premiere Pro 2021+</p>
+            <p>YouTube Marketing Tool: Premiere Pro 25.6+</p>
+            <p>Documentary Editor: Premiere Pro 25.6+</p>
           </div>
         </div>
         <div className="footer-bottom">

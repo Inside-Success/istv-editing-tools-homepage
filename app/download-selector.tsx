@@ -8,6 +8,11 @@ type CutSheetRelease = { version: string; url: string } | null;
 const DESKTOP_REPO = "Inside-Success/istv-reel-editor-desktop";
 const PLUGIN_REPO = "Inside-Success/istv-reels-tool-plugin";
 const PODCAST_DOWNLOAD = "https://podcast-plugin.insidesuccess.ai/v1/podcast/plugin/public-download";
+const CLIPPER_DOWNLOADS = "https://vmt.insidesuccess.ai/downloads/premiere";
+// These two panels have no release feed. For a new version, add its .ccx to
+// public/downloads and change the version here.
+const YOUTUBE_VERSION = "1.0.17";
+const DOCUMENTARY_VERSION = "0.1.3";
 const d = (repo: string, f: string) => `https://github.com/${repo}/releases/latest/download/${f}`;
 
 const files = {
@@ -20,6 +25,11 @@ const files = {
     { os: "windows", label: "Windows", note: "64-bit ZIP", url: d(PLUGIN_REPO, "ISTV-Reel-Tool-win-x64.zip") },
     { os: "mac", label: "Mac, Apple Silicon", note: "M1 or newer", url: d(PLUGIN_REPO, "ISTV-Reel-Tool-mac-arm64.zip") },
     { os: "mac", label: "Mac, Intel", note: "Older Macs", url: d(PLUGIN_REPO, "ISTV-Reel-Tool-mac-x64.zip") },
+  ],
+  clipper: [
+    { os: "windows", label: "Windows", note: "64-bit ZIP", url: `${CLIPPER_DOWNLOADS}/ISTV-Social-Clipper-win-x64.zip` },
+    { os: "mac", label: "Mac, Apple Silicon", note: "M1 or newer", url: `${CLIPPER_DOWNLOADS}/ISTV-Social-Clipper-mac-arm64.zip` },
+    { os: "mac", label: "Mac, Intel", note: "Older Macs", url: `${CLIPPER_DOWNLOADS}/ISTV-Social-Clipper-mac-x64.zip` },
   ],
 } as const;
 
@@ -114,6 +124,57 @@ export default function DownloadSelector({ pluginVersion, cutSheetRelease }: {
           <li>Download and open the <code>.ccx</code> file in Creative Cloud Desktop.</li>
           <li>Restart Premiere and open Window, UXP Plugins, ISTV Podcast Editor.</li>
           <li>Enter the team token from your admin when the panel opens, or continue with Premiere transcription. Future updates install from the panel.</li>
+        </ol>
+      </article>
+
+      <article className={cls()} id="dl-clipper" aria-labelledby="dl-clipper-h">
+        <header className="dl-head">
+          <h3 id="dl-clipper-h">Social Clipper</h3>
+          <span className="chip">Premiere 2021+</span>
+        </header>
+        <p className="dl-sum">Turn a video into 9:16 or 16:9 social clips inside Premiere Pro.</p>
+        <div className="file-list">
+          {files.clipper.map((f) => <FileRow key={f.url} {...f} mine={f.os === platform} />)}
+        </div>
+        <ol className="dl-notes steps">
+          <li>Close Premiere and unzip the file.</li>
+          <li>On Windows, run <code>install.bat</code>. On Mac, right-click <code>install.command</code> and choose Open.</li>
+          <li>Reopen Premiere and open Window, Extensions, ISTV Social Clipper (VMT). Enter the access token from your admin if asked.</li>
+          <li>To update later, download it here and install it again.</li>
+        </ol>
+      </article>
+
+      <article className={cls()} id="dl-youtube" aria-labelledby="dl-youtube-h">
+        <header className="dl-head">
+          <h3 id="dl-youtube-h">YouTube Marketing Tool</h3>
+          <span className="chip">v{YOUTUBE_VERSION}</span>
+        </header>
+        <p className="dl-sum">Cut a YouTube clip out of an episode from its text. One panel for Mac and Windows.</p>
+        <div className="file-list">
+          <FileRow label="Windows and Mac" note="Premiere Pro 25.6+" url={`/downloads/ISTV-YouTube-Marketing-Tool-${YOUTUBE_VERSION}.ccx`} mine={false} />
+        </div>
+        <ol className="dl-notes steps">
+          <li>Download and open the <code>.ccx</code> file in Creative Cloud Desktop.</li>
+          <li>Restart Premiere and open Window, UXP Plugins, ISTV YouTube Marketing Tool.</li>
+          <li>Enter the team token from your admin if asked.</li>
+          <li>To update later, download it here again. The Update button in the panel does not install new versions.</li>
+        </ol>
+      </article>
+
+      <article className={cls()} id="dl-documentary" aria-labelledby="dl-documentary-h">
+        <header className="dl-head">
+          <h3 id="dl-documentary-h">Documentary Editor</h3>
+          <span className="chip">v{DOCUMENTARY_VERSION}</span>
+        </header>
+        <p className="dl-sum">Edit a synced interview into a documentary inside Premiere Pro. One panel for Mac and Windows.</p>
+        <div className="file-list">
+          <FileRow label="Windows and Mac" note="Premiere Pro 25.6+" url={`/downloads/ISTV-Documentary-Editor-${DOCUMENTARY_VERSION}.ccx`} mine={false} />
+        </div>
+        <ol className="dl-notes steps">
+          <li>Download and open the <code>.ccx</code> file in Creative Cloud Desktop.</li>
+          <li>Restart Premiere and open Window, UXP Plugins, ISTV Documentary Editor.</li>
+          <li>Enter the team token from your admin if asked.</li>
+          <li>To update later, download it here again. The Update button in the panel does not install new versions.</li>
         </ol>
       </article>
     </div>
