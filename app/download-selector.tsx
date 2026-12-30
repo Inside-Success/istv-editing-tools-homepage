@@ -71,13 +71,14 @@ export default function DownloadSelector({ pluginVersion, cutSheetRelease }: {
           <span className="chip">{pluginVersion ? `v${pluginVersion}` : "Premiere 2021+"}</span>
         </header>
         <p className="dl-sum">Build vertical reels inside Premiere Pro.</p>
+        <p className="dl-sum"><strong>Already have it?</strong> Install this version by hand once, because Check updates fails in versions before 1.4.0-build.9. After that, Check updates works.</p>
         <div className="file-list">
           {files.premiere.map((f) => <FileRow key={f.url} {...f} mine={f.os === platform} />)}
         </div>
         <ol className="dl-notes steps">
-          <li>Unzip, then run <code>install.bat</code> on Windows or <code>install.command</code> on Mac.</li>
-          <li>Restart Premiere and open Window, Extensions, ISTV Reel Tool.</li>
-          <li>Enter the access token from your admin. From v1.2.4 onward, use Check updates in the panel for future releases.</li>
+          <li>Close Premiere and unzip the file.</li>
+          <li>On Windows, run <code>install.bat</code>. On Mac, right-click <code>install.command</code> and choose Open.</li>
+          <li>Reopen Premiere and open Window, Extensions, ISTV Reel Tool. Enter the access token from your admin if asked.</li>
         </ol>
       </article>
 
